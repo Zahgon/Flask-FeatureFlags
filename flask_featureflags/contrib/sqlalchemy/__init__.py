@@ -23,14 +23,4 @@ class SQLAlchemyFeatureFlags(object):
 
   def _make_model(self, db):
 
-    class FeatureFlag(db.Model):
-      id = Column(Integer, primary_key=True)
-      feature = Column(String(255), nullable=False, unique=True)
-      is_active = Column(Boolean, default=False)
-
-      @classmethod
-      def check(cls, feature):
-        r = cls.query.filter_by(feature=feature).one()
-        return r.is_active
-
-    return FeatureFlag
+    pass

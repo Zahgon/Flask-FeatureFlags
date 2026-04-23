@@ -66,14 +66,7 @@ def AppConfigFlagHandler(feature=None):
     }
 
    """
-  if not current_app:
-    log.warn(u"Got a request to check for {feature} but we're outside the request context. Returning False".format(feature=feature))
-    return False
-
-  try:
-    return current_app.config[FEATURE_FLAGS_CONFIG][feature]
-  except (AttributeError, KeyError):
-    raise NoFeatureFlagFound()
+  pass
 
 
 class FeatureFlag(object):
@@ -89,34 +82,19 @@ class FeatureFlag(object):
 
   def init_app(self, app):
     """ Add ourselves into the app config and setup, and add a jinja function test """
-
-    app.config.setdefault(FEATURE_FLAGS_CONFIG, {})
-    app.config.setdefault(RAISE_ERROR_ON_MISSING_FEATURES, False)
-
-    if hasattr(app, "add_template_test"):
-      # flask 0.10 and higher has a proper hook
-      app.add_template_test(self.check, name=self.JINJA_TEST_NAME)
-    else:
-      app.jinja_env.tests[self.JINJA_TEST_NAME] = self.check
-
-    if not hasattr(app, 'extensions'):
-      app.extensions = {}
-    app.extensions[EXTENSION_NAME] = self
+    pass
 
   def clear_handlers(self):
     """ Clear all handlers. This effectively turns every feature off."""
-    self.handlers = []
+    pass
 
   def add_handler(self, function):
     """ Add a new handler to the end of the chain of handlers. """
-    self.handlers.append(function)
+    pass
 
   def remove_handler(self, function):
     """ Remove a handler from the chain of handlers.  """
-    try:
-      self.handlers.remove(function)
-    except ValueError:  # handler wasn't in the list, pretend we don't notice
-      pass
+    pass
 
   def check(self, feature):
     """ Loop through all our feature flag checkers and return true if any of them are true.
@@ -168,22 +146,7 @@ def is_active_feature(feature, redirect_to=None, redirect=None):
   """
   def _is_active_feature(func):
     @wraps(func)
-    def wrapped(*args, **kwargs):
-
-      if not is_active(feature):
-        url = redirect_to
-        if redirect:
-          url = url_for(redirect)
-
-        if url:
-          log.debug(u'Feature {feature} is off, redirecting to {url}'.format(feature=feature, url=url))
-          return _redirect(url, code=302)
-        else:
-          log.debug(u'Feature {feature} is off, aborting request'.format(feature=feature))
-          abort(404)
-
-      return func(*args, **kwargs)
-    return wrapped
+    pass
   return _is_active_feature
 
 
